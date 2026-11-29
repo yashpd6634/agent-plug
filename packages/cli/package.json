@@ -1,5 +1,5 @@
 {
-  "name": "agent-plug",
+  "name": "@yashpd6634/agent-plug",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,7 @@
     "@types/node": "^26.6.11"
   },
   "dependencies": {
-    "commander": "^15.1.0"
+    "commander": "^15.1.0",
+    "@yashpd6634/agent-plug-core": "workspace*"
   }
 }

@@ -6,23 +6,35 @@
       "name": "agent-plug-workspace",
     },
     "packages/cli": {
-      "name": "agent-plug",
+      "name": "@yashpd6634/agent-plug",
       "version": "0.0.0",
       "dependencies": {
+        "@yashpd6634/agent-plug-core": "workspace*",
         "commander": "^15.1.0",
       },
       "devDependencies": {
         "@types/node": "^26.6.11",
       },
     },
+    "packages/core": {
+      "name": "@yashpd6634/agent-plug-core",
+      "version": "0.0.0",
+      "dependencies": {
+        "zod": "^4.6.7",
+      },
+    },
   },
   "packages": {
     "@types/node": ["@types/node@26.6.11", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ=="],
 
-    "agent-plug": ["agent-plug@workspace:packages/cli"],
+    "@yashpd6634/agent-plug": ["@yashpd6634/agent-plug@workspace:packages/cli"],
+
+    "@yashpd6634/agent-plug-core": ["@yashpd6634/agent-plug-core@workspace:packages/core"],
 
     "commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+
+    "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
   }
 }

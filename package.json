@@ -1,0 +1,12 @@
+{
+  "name": "agent-plug-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:cli": "bun run packages/cli/src/index.ts"
+  }
+}

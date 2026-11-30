@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "agent-plug-workspace",
+      "devDependencies": {
+        "@types/node": "^26.6.11",
+      },
     },
     "apps/remote-mcp": {
       "name": "agent-plug-remote-mcp",

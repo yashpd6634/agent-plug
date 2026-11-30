@@ -29,8 +29,5 @@
     "@modelcontextprotocol/sdk": "1.29.0",
     "@yashpd6634/agent-plug-core": "workspace:*",
     "zod": "^4.4.3"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11"
   }
 }

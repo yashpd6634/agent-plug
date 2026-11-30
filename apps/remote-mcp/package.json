@@ -13,10 +13,7 @@
     "@clerk/backend": "^3.8.2",
     "@clerk/mcp-tools": "^0.5.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "hono": "^4.12.23",
-    "@yashpd6634/agent-plug-core": "0.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11"
+    "@yashpd6634/agent-plug-core": "0.0.0",
+    "hono": "^4.12.23"
   }
 }

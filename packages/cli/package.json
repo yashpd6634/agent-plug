@@ -20,17 +20,14 @@
   "publishConfig": {
     "access": "public"
   },
-  "dependencies": {
-    "commander": "^15.0.0",
-    "@yashpd6634/agent-plug-core": "workspace:*",
-    "zod": "^4.4.3"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.11"
-  },
   "scripts": {
     "build": "tsdown",
     "pack:dry": "bun run build && bun pm pack --dry-run",
     "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@yashpd6634/agent-plug-core": "workspace:*",
+    "commander": "^15.0.0",
+    "zod": "^4.4.3"
   }
 }

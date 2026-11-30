@@ -5,7 +5,9 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "rules": {},
+  "rules": {
+    "no-underscore-dangle": ["warn", { "allow": ["_meta"] }]
+  },
   "env": {
     "builtin": true
   }

@@ -1,22 +1,21 @@
 {
-  "name": "@yashpd6634/agent-plug",
-  "version": "0.0.0",
+  "name": "@yashpd6634/relaykit",
+  "version": "0.1.0",
+  "description": "Reach a human from scripts and AI agents, and wait for the answer. Telegram notify, ask and confirm from the command line.",
+  "keywords": [
+    "ai-agents",
+    "approval",
+    "cli",
+    "human-in-the-loop",
+    "telegram"
+  ],
   "bin": {
-    "agent-plug": "./dist/index.js"
+    "relaykit": "./dist/index.mjs"
   },
   "files": [
     "dist"
   ],
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
   "publishConfig": {
     "access": "public"
   },
@@ -26,8 +25,13 @@
     "prepublishOnly": "bun run build"
   },
   "dependencies": {
-    "@yashpd6634/agent-plug-core": "workspace:*",
     "commander": "^15.0.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@yashpd6634/relaykit-core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20.3"
   }
 }

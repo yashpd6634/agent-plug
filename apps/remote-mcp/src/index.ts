@@ -4,7 +4,16 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { generateClerkProtectedResourceMetadata } from "@clerk/mcp-tools/server";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 
-import { sendTelegramMessage, telegramMessageInputSchema } from "@yashpd6634/agent-plug-core";
+import { z } from "zod";
+
+import { createTelegramApi, notifyInputSchema } from "@yashpd6634/relaykit-core";
+
+// v1 is local-first: ask/confirm wait for replies in the local MCP server. Until the hosted
+// version (webhooks, sign-in) exists, the remote server only offers one-way notify.
+const remoteNotifyInputSchema = z.object({
+  chatId: z.string().regex(/^-?\d+$/, "Chat ID must be numeric"),
+  message: notifyInputSchema.shape.message,
+});
 
 const clerkPublishableKey = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
@@ -24,30 +33,25 @@ const clerkClient = createClerkClient({
 
 function createServer(botToken: string) {
   const server = new McpServer({
-    name: "agent-plug-remote",
-    version: "0.0.0",
+    name: "relaykit-remote",
+    version: "0.1.0",
   });
+  const api = createTelegramApi(botToken);
 
   server.registerTool(
-    "telegram",
+    "notify",
     {
-      title: "Telegram",
-      description: "Send a Telegram message.",
-      inputSchema: telegramMessageInputSchema.shape,
+      title: "Notify the human",
+      description: "Send a one-way Telegram message to the human. Doesn't wait for a reply.",
+      inputSchema: remoteNotifyInputSchema.shape,
+      annotations: { openWorldHint: true },
     },
-    async (input) => {
-      const result = await sendTelegramMessage({
-        ...input,
-        botToken,
-      });
+    async ({ chatId, message }) => {
+      const sent = await api.sendMessage({ chat_id: chatId, text: message });
+      const result = { chatId, messageId: sent.message_id };
 
       return {
-        content: [
-          {
-            type: "text",
-            text: `Sent Telegram message ${result.messageId} to chat ${result.chatId}`,
-          },
-        ],
+        content: [{ type: "text", text: `Sent message ${result.messageId} to chat ${chatId}.` }],
         structuredContent: result,
       };
     },

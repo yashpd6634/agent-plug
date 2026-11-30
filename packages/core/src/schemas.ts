@@ -1,35 +1,45 @@
 import { z } from "zod";
 
-export const telegramMessageInputSchema = z.object({
-  chatId: z.string().min(1, "Chat ID is required"),
-  message: z.string().min(1, "Message is required"),
+export const notifyLevels = ["info", "success", "warning", "error"] as const;
+
+/** Telegram allows 4096 characters per message; leave room for the header and the recorded answer. */
+const messageText = z.string().trim().min(1).max(3500);
+
+export const notifyInputSchema = z.object({
+  message: messageText.describe("What to tell the human. Keep it short and self-contained."),
+  level: z
+    .enum(notifyLevels)
+    .default("info")
+    .describe("Sets the icon: info, success, warning or error."),
+  silent: z
+    .boolean()
+    .default(false)
+    .describe("Deliver without a notification sound. Use for low-priority updates."),
 });
 
-export const telegramMessageOptionsSchema = telegramMessageInputSchema.extend({
-  botToken: z.string().min(1, "Telegram bot token is required"),
+export const askInputSchema = z.object({
+  question: messageText.describe(
+    "The question, with enough context to answer it from a phone without seeing your screen.",
+  ),
+  options: z
+    .array(z.string().trim().min(1).max(64))
+    .max(8)
+    .optional()
+    .describe("Suggested answers, shown as buttons. The human can still type a different answer."),
 });
 
-export const telegramSendMessageRequestSchema = z.object({
-  chat_id: z.string().min(1),
-  text: z.string().min(1),
+export const confirmInputSchema = z.object({
+  question: messageText.describe(
+    "The action that needs approval and what it will affect, e.g. 'Run the migration that drops the legacy_orders table on production?'",
+  ),
 });
 
-export const telegramSendMessageResponseSchema = z.object({
-  ok: z.boolean(),
-  result: z
-    .object({
-      message_id: z.number(),
-    })
-    .optional(),
-  description: z.string().optional(),
-});
+export const requestIdSchema = z
+  .string()
+  .trim()
+  .regex(/^[a-f0-9]{8}$/, "Request IDs are 8 hex characters, as returned by ask or confirm.");
 
-export const telegramMessageOutputSchema = z.object({
-  ok: z.literal(true),
-  chatId: z.string(),
-  messageId: z.number(),
-});
-
-export type TelegramMessageInput = z.infer<typeof telegramMessageInputSchema>;
-export type TelegramMessageOptions = z.infer<typeof telegramMessageOptionsSchema>;
-export type TelegramMessageOutput = z.infer<typeof telegramMessageOutputSchema>;
+export type NotifyLevel = (typeof notifyLevels)[number];
+export type NotifyInput = z.input<typeof notifyInputSchema>;
+export type AskInput = z.input<typeof askInputSchema>;
+export type ConfirmInput = z.input<typeof confirmInputSchema>;
